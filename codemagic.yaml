@@ -4,7 +4,7 @@ workflows:
     instance_type: linux_x2
     max_build_duration: 60
     environment:
-      python: 3.13
+      ubuntu: 24.04
     triggering:
       events:
         - push
@@ -13,11 +13,19 @@ workflows:
         - pattern: main
           include: true
           source: true
+      cancel_previous_builds: true
     scripts:
+      # The Linux image ships Python 3.12 and environment.python is not a
+      # supported key, while this project requires >=3.14, so uv provisions it.
+      - name: Install uv
+        script: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Install dependencies
         script: |
-          python -m pip install --upgrade pip
-          pip install --only-binary :all: pytest==9.1.1 pytest-asyncio==1.4.0 pytest-cov pydantic-settings==2.14.2
+          . "$HOME/.local/bin/env"
+          uv venv --python 3.14
+          uv pip install pytest==9.1.1 pytest-asyncio==1.4.0 pytest-cov pydantic-settings==2.14.2
       - name: Run tests
         script: |
-          PYTHONPATH=. pytest tests/ -v --tb=short
+          . "$HOME/.local/bin/env"
+          PYTHONPATH=. .venv/bin/pytest tests/ -v --tb=short

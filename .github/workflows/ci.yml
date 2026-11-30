@@ -125,7 +125,9 @@ jobs:
           use_oidc: true
           files: ./coverage.xml
           flags: unittests
-          fail_ci_if_error: false
+          # Fail on main so a broken upload is visible, but never block a PR on
+          # a Codecov outage.
+          fail_ci_if_error: ${{ github.event_name == 'push' }}
 
   docker:
     name: Docker Build

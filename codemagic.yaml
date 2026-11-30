@@ -10,20 +10,23 @@ workflows:
       branch_patterns:
         - pattern: main
           include: true
-          source: true
+          source: false
       cancel_previous_builds: true
+    cache:
+      cache_paths:
+        - $HOME/.cache/uv
     scripts:
-      # The Linux image ships Python 3.12 and environment.python is not a
-      # supported key, while this project requires >=3.14, so uv provisions it.
       - name: Install uv
         script: |
           curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Install dependencies
         script: |
+          set -e
           . "$HOME/.local/bin/env"
           uv venv --python 3.14
           uv pip install pytest==9.1.1 pytest-asyncio==1.4.0 pytest-cov pydantic-settings==2.14.2
       - name: Run tests
         script: |
+          set -e
           . "$HOME/.local/bin/env"
           PYTHONPATH=. .venv/bin/pytest tests/ -v --tb=short

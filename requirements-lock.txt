@@ -2801,9 +2801,9 @@ paddlepaddle==3.3.1 \
     --hash=sha256:d7827d867503b502a881c718e3743d9b91648a62d01f93bcd5ba3d7846de5ab5 \
     --hash=sha256:e2661ca8087498e534eef02b64bff4d458d3182afd7ac850bab9904833d35774
     # via -r requirements.txt
-paddlex[ocr-core]==3.7.2 \
-    --hash=sha256:6a60b4595e2d51460f7f51326672adca86b89ff9ecfd02ac348fb69739e0093c \
-    --hash=sha256:f1678bf650bbaccfd8f0d4e49d0ae631b4685c829fdae6e802ccd90d4fcb9a7f
+paddlex[ocr-core]==3.8.0 \
+    --hash=sha256:5320c0fa6a60eb70a2e50478ebc173162e9fa8158777858a6d6a2d79ed03e350 \
+    --hash=sha256:d1ead0d0e21f4a2ec98f8856f6dc2eafd4204018e2d1560de8310a03a9423506
     # via paddleocr
 pandas==3.1.2 \
     --hash=sha256:00c808db534954484d487793bad8205dab2f8dc4370d6347183e9d6169859c26 \

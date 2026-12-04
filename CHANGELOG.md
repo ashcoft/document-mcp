@@ -1,6 +1,37 @@
 # CHANGELOG
 
 
+## v0.2.2 (2026-12-04)
+
+### Bug Fixes
+
+- **deps**: Complete transformers 5.26.0 lock (huggingface-hub, kernels, tomlkit)
+  ([`344ec0e`](https://github.com/ashcoft/document-mcp/commit/344ec0e15ad91a4cc58288435a92715875902604))
+
+transformers 5.26.0 requires huggingface-hub>=2.4.0 and promotes kernels>=0.19.1,<0.20 from an extra
+  to a base dependency, so the Renovate bump alone left requirements-lock.txt unsatisfiable:
+
+Because transformers>=5.26.0 depends on huggingface-hub>=2.4.0 and you require
+  huggingface-hub==1.33.0, your requirements are unsatisfiable.
+
+Changes: - huggingface-hub 1.33.0 -> 2.6.0 (sentence-transformers 6.3.0 and tokenizers 0.23.3 both
+  cap it at <3.0, so 2.x is allowed) - add kernels 0.19.1 (now a base dependency of transformers) -
+  add tomlkit 0.15.3 (required by kernels)
+
+Generated with `pip-compile -P transformers` on top of the existing lock; the pin set differs from
+  before by only these three entries.
+
+Verified with: uv pip install --dry-run --only-binary :all: --require-hashes -r
+  requirements-lock.txt
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Chores
+
+- **deps**: Update dependency transformers to v5.26.0
+  ([`bb59169`](https://github.com/ashcoft/document-mcp/commit/bb591699e3dc9f6b9a34a2d7bdf9ef85fce75043))
+
+
 ## v0.2.1 (2026-12-04)
 
 ### Bug Fixes

@@ -2251,9 +2251,9 @@ modelscope==1.40.3 \
     --hash=sha256:a2d9e239e58de7c1162da4a54472defb98f4c076900dd7ebfed3370c694e2cb8 \
     --hash=sha256:d0659a670f314ced9c5c8d3c13803dc3705b381a40ed1c3a0c45a16c31580ec6
     # via paddlex
-modelscope-hub==0.7.2 \
-    --hash=sha256:1903a27eea2faacf61e8d24276e64991782b6dbda1f9b01cd0dfed905017390c \
-    --hash=sha256:546166bb89b48386de3b34d2c323d0a762aa53aaa0d1522ece00fb0f003c87c3
+modelscope-hub==0.7.3 \
+    --hash=sha256:00f806768829b6b95062d562d467fca811f6f322c48fac948999e52f6aaf33ea \
+    --hash=sha256:49d42a6fa9073ebe51f789efa7f0e0d58e55d1ae1f63eb202411de2f9d471078
     # via modelscope
 mpmath==1.3.0 \
     --hash=sha256:7a28eb2a9774d00c7bc92411c19a89209d5da7c4c9a9e227be8330a23a25b91f \

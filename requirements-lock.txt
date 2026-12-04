@@ -2923,9 +2923,9 @@ pandas==3.1.2 \
     --hash=sha256:fd9db4e343bdea7949c1daa8c532839ebf3ab00176b435b51cd8528af1e3d045 \
     --hash=sha256:fdfc776463ab8c597cc918e4a194489a9b1572228c7d6ef0c7e3f2d7c63e966d
     # via paddlex
-passlib[bcrypt]==1.9.5 \
-    --hash=sha256:15d39a9b2044a86f341a2e443170e4e9a6d71fe0266fe28b91032a8ca723f8aa \
-    --hash=sha256:c9dac9b4c56322a2b386f8d7d5d2f5056a20ed21c491a7ff24f0b2747f57c28e
+passlib[bcrypt]==1.9.6 \
+    --hash=sha256:6eb8d453f04020d45c0e3c8004e9a9d3ee3a95a20a4f228cd0ad4ef8f4f04084 \
+    --hash=sha256:f9d440ac69d82781df69bc231b1f48b09f8578766c3baed45d2eb734ae320b46
     # via -r requirements.txt
 pathspec==1.1.1 \
     --hash=sha256:17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a \

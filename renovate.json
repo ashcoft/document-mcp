@@ -70,6 +70,11 @@
       "description": "transformers and tokenizers are coupled under sentence-transformers and must be updated together; grouping avoids partial updates that break resolution (e.g. transformers 5.16.1 requires tokenizers>=0.23.1 while tokenizers stayed at 0.22.2)"
     },
     {
+      "matchPackageNames": ["paddleocr", "paddlex"],
+      "groupName": "paddleocr-paddlex",
+      "description": "paddlex is constrained to a narrow range by paddleocr (paddleocr==3.7.0 requires paddlex[ocr-core]>=3.7.0,<3.8.0; paddleocr==3.8.0 requires >=3.8.0,<3.9.0), so a one-sided bump makes requirements-lock.txt unsatisfiable; group them so both move together (e.g. paddlex 3.8.0 alone broke Docker Build with 'No solution found when resolving dependencies')"
+    },
+    {
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7",
       "description": "vue-tsc cannot consume TypeScript 7: TS 7 no longer exposes the typescript/lib/tsc subpath that vue-tsc loads, so the type-check/build CI fails at runtime (ERR_PACKAGE_PATH_NOT_EXPORTED)"

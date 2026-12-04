@@ -1,6 +1,155 @@
 # CHANGELOG
 
 
+## v0.2.1 (2026-12-04)
+
+### Bug Fixes
+
+- **deps**: Bump paddleocr to 3.8.0 for paddlex 3.8.0 compatibility
+  ([`9855a4e`](https://github.com/ashcoft/document-mcp/commit/9855a4ea8798ec3e19a1c2722addcc7e5eea2f75))
+
+paddleocr 3.7.0 pins paddlex[ocr-core]>=3.7.0,<3.8.0, so bumping paddlex to 3.8.0 alone left
+  requirements-lock.txt unsatisfiable:
+
+Because paddleocr==3.7.0 depends on paddlex[ocr-core]<3.8.0 and you require
+  paddlex[ocr-core]==3.8.0, your requirements are unsatisfiable.
+
+paddleocr 3.8.0 allows paddlex>=3.8.0,<3.9.0, and its only dependency change is that same paddlex
+  range, so nothing else in the lock needs to move.
+
+Verified with: uv pip install --dry-run --only-binary :all: --require-hashes -r
+  requirements-lock.txt
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Chores
+
+- **deps**: Update dependency @playwright/test to v1.65.2
+  ([`c927ac3`](https://github.com/ashcoft/document-mcp/commit/c927ac377f9bee2a36ac3b34d9039222f820d652))
+
+- **deps**: Update dependency @vitejs/plugin-vue to v6.1.1
+  ([`5c77b3d`](https://github.com/ashcoft/document-mcp/commit/5c77b3de2676bfac5982c8c8ef28a59a9ab1acad))
+
+- **deps**: Update dependency bce-python-sdk to v0.9.84
+  ([`b76c1f9`](https://github.com/ashcoft/document-mcp/commit/b76c1f9bbc846b46b6b80432245857fd6a310f50))
+
+- **deps**: Update dependency bcrypt to v5.1.0
+  ([`5d867af`](https://github.com/ashcoft/document-mcp/commit/5d867af2d03b4c1fac89b65c4c6e38ab3e984006))
+
+- **deps**: Update dependency coverage to v7.18.0
+  ([`c1c3d73`](https://github.com/ashcoft/document-mcp/commit/c1c3d73ad773a336991b3e834971015f0aa7c80e))
+
+- **deps**: Update dependency filelock to v4.3.2
+  ([`82c27cf`](https://github.com/ashcoft/document-mcp/commit/82c27cfa74561ae0cc71dd57f66cca52bd93065d))
+
+- **deps**: Update dependency httpx to v0.29.0
+  ([`c4bf82c`](https://github.com/ashcoft/document-mcp/commit/c4bf82ccc35acaae610fcec64c7aa69ca3a01602))
+
+- **deps**: Update dependency langgraph to v1.2.25
+  ([`428d51a`](https://github.com/ashcoft/document-mcp/commit/428d51a1c5233425c4cca5946c4e8a758738f579))
+
+- **deps**: Update dependency langsmith to v0.16.3
+  ([`dbb396c`](https://github.com/ashcoft/document-mcp/commit/dbb396c424dd95509f0b6aa48b76b09248f895c5))
+
+- **deps**: Update dependency langsmith to v0.16.5
+  ([`c1ddf7b`](https://github.com/ashcoft/document-mcp/commit/c1ddf7b090778833f9e263902f356faca1ce4bf1))
+
+- **deps**: Update dependency lxml to v6.2.0
+  ([`b5fc5a1`](https://github.com/ashcoft/document-mcp/commit/b5fc5a1401a0b60ef21ac0f1f83c7064d4ba19f2))
+
+- **deps**: Update dependency lxml to v6.2.1
+  ([`4d0adaf`](https://github.com/ashcoft/document-mcp/commit/4d0adaf01a784000c11af04ba5ff19c89ee7516e))
+
+- **deps**: Update dependency narwhals to v2.30.0
+  ([`1d413c9`](https://github.com/ashcoft/document-mcp/commit/1d413c9ea2f295b5a2f57d3ea4786a5ce2c107a3))
+
+- **deps**: Update dependency ollama to v0.6.4
+  ([`9612858`](https://github.com/ashcoft/document-mcp/commit/9612858235a8b2379debed1bcac733d427df98ec))
+
+- **deps**: Update dependency opentelemetry-api to v1.45.3
+  ([`69a1290`](https://github.com/ashcoft/document-mcp/commit/69a1290e8cb18eb571da6098892c66e45606d4cd))
+
+- **deps**: Update dependency paddlex to v3.8.0
+  ([`b732f00`](https://github.com/ashcoft/document-mcp/commit/b732f00d516d863c51ca02c66a25566bdbbab6dc))
+
+- **deps**: Update dependency pandas to v3.1.2
+  ([`9898efb`](https://github.com/ashcoft/document-mcp/commit/9898efbfa9bc915a2b86c4e393655dac38fd75f6))
+
+- **deps**: Update dependency platformdirs to v4.14.9
+  ([`31bdd51`](https://github.com/ashcoft/document-mcp/commit/31bdd519b7dcf241d9a1bbc3fdaf388a05697f11))
+
+- **deps**: Update dependency pycryptodome to v4.7.0
+  ([`53a57ef`](https://github.com/ashcoft/document-mcp/commit/53a57ef99423050beb2e2bdfc2b7c71ade545440))
+
+- **deps**: Update dependency regex to v2026.11.30
+  ([`195f393`](https://github.com/ashcoft/document-mcp/commit/195f39303a922a00b8daae761a582d821861f69e))
+
+- **deps**: Update dependency typer to v0.29.3
+  ([`4a0fb58`](https://github.com/ashcoft/document-mcp/commit/4a0fb58d2e877effd37504ab20860d679d7385d9))
+
+- **deps**: Update dependency uvicorn to v0.55.0
+  ([`d12a8aa`](https://github.com/ashcoft/document-mcp/commit/d12a8aa2c89c80a1fe7ae1f3e3d3364171460a78))
+
+- **deps**: Update dependency vite to v8.4.0
+  ([`8f4f207`](https://github.com/ashcoft/document-mcp/commit/8f4f207a28c2bc536381dc7f96c64c07d2c28889))
+
+- **deps**: Update dependency vite to v8.4.1
+  ([`f33da80`](https://github.com/ashcoft/document-mcp/commit/f33da803d4b537e1a9a17379726de51b28f4ceec))
+
+- **deps**: Update dependency vue-router to v5.5.3
+  ([`0cd471f`](https://github.com/ashcoft/document-mcp/commit/0cd471f36a36c3926b1dcecb69379fd3ed4803cd))
+
+- **deps**: Update dependency vue-router to v5.6.0
+  ([`a9cda98`](https://github.com/ashcoft/document-mcp/commit/a9cda985cacf75898cd00dc0f4b5c02ce9e5837b))
+
+- **deps**: Update dependency vue-router to v5.6.1
+  ([`9162e2b`](https://github.com/ashcoft/document-mcp/commit/9162e2bf4ae63d88007fbd4b1f3f5237d1fb3355))
+
+- **deps**: Update dependency vuetify to v4.3.5
+  ([`981d58e`](https://github.com/ashcoft/document-mcp/commit/981d58e34df1af79a6ade9d8f648dece9c2bed67))
+
+- **deps**: Update dependency vuetify to v4.3.6
+  ([`fab5b98`](https://github.com/ashcoft/document-mcp/commit/fab5b9800aa6f06660ac66a3f30e3dbfc1934789))
+
+- **deps**: Update dependency xlsxwriter to v3.3.5
+  ([`4613d7b`](https://github.com/ashcoft/document-mcp/commit/4613d7bbb341162d833895f72d06637936b56908))
+
+- **deps**: Update httpx2-httpcore2 to v2.17.0
+  ([`a1fb012`](https://github.com/ashcoft/document-mcp/commit/a1fb0128ef31984f511b15f7b45baca0f68a9992))
+
+### Continuous Integration
+
+- Run the workflow when the workflow itself changes
+  ([`39bba30`](https://github.com/ashcoft/document-mcp/commit/39bba3038f84acad1de8e937dce588e6469db35f))
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+- **codecov**: Fail the upload on main only
+  ([`ba4cbb5`](https://github.com/ashcoft/document-mcp/commit/ba4cbb51ce8b99ef5e4d4f36180be58915e57491))
+
+Surface a broken Codecov upload on pushes without letting a third-party outage block pull requests.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+- **codecov**: Scope OIDC to an upload-only job and pin pytest-cov
+  ([`f31d02d`](https://github.com/ashcoft/document-mcp/commit/f31d02d01bd0a7d331e8e5bde8e3c17418e19a85))
+
+- Pin pytest-cov==7.1.0 so Sonar no longer flags the unpinned install. - Move the Codecov upload
+  into its own job that downloads coverage.xml and runs only trusted actions, so pull-request code
+  never executes with id-token: write.
+
+- Upload the report with `if: always()`, so a failing test run still produces coverage instead of
+  silently skipping the upload. - Trigger CI when codecov.yml changes, so coverage settings are
+  validated.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+- **codecov**: Upload coverage with OIDC and add review config
+  ([`4a853d1`](https://github.com/ashcoft/document-mcp/commit/4a853d19070eb9b428dc754c4b68912321d229d9))
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+
 ## v0.2.0 (2026-11-26)
 
 ### Bug Fixes

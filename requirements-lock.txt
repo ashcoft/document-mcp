@@ -2780,9 +2780,9 @@ packaging==26.4 \
     #   pytesseract
     #   pytest
     #   transformers
-paddleocr==3.7.0 \
-    --hash=sha256:9b81eb62cf37e590d4873e60262ff56f968ff9de6ce1f565749760ceb1c422e2 \
-    --hash=sha256:c0f0a81ad4112727f30c6fcf986ac0ef6a120d31ee0991a01fae0357ee32d338
+paddleocr==3.8.0 \
+    --hash=sha256:50d4411047876b10f082ab8e65c0401535fb9f85120b6b435587236421c58010 \
+    --hash=sha256:a707888b3f333f60284b7edf1a7410b7f18a31cc96eec7b79a8a1879086de535
     # via -r requirements.txt
 paddlepaddle==3.3.1 \
     --hash=sha256:1203e2e1114b49e73a8440b68837ce5c93fdab51fe4838c5e5874ab40f58f747 \

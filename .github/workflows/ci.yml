@@ -132,26 +132,25 @@ jobs:
   lock:
     name: Lock File Resolvable
     runs-on: ubuntu-latest
+    # Resolve inside the image the build uses. uv picks artifacts from the
+    # running platform, and the runner's glibc is newer than python:3.13-slim's,
+    # so a wheel accepted here could still be unavailable in the build.
+    container:
+      image: python:3.13-slim
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          # Must match the Dockerfile base image: the lock is resolved with
-          # environment markers, so a different interpreter can select
-          # different artifacts (e.g. paddlepaddle only ships cp313 wheels).
-          python-version: "3.13"
-
       - name: Install uv
+        # Keep in step with the Dockerfile's uv pin: the check has to use the
+        # same resolver as the build.
         run: |
           python -m pip install --only-binary :all: uv==0.12.1
 
       - name: Resolve requirements-lock.txt without installing
-        # Same resolver and flags as the Dockerfile, minus the install. An
-        # unsatisfiable or hash-mismatched lock fails here in seconds, with the
-        # "Because X depends on Y" explanation, instead of after a six-minute
-        # image build.
+        # Same image, resolver and flags as the Dockerfile, minus the install.
+        # An unsatisfiable or hash-mismatched lock fails here in seconds, with
+        # the "Because X depends on Y" explanation, instead of after a six
+        # minute image build.
         run: |
           uv pip install --system --dry-run --only-binary :all: \
             --require-hashes -r requirements-lock.txt

@@ -1795,9 +1795,9 @@ langchain==1.5.3 \
     --hash=sha256:1667761cabba66ec08550bf18bf748c06a06bbe0a99dea4aeb056a784a0495ab \
     --hash=sha256:2d72f59277c82b83a679bf4f3f9929e9e20600cfd7362fd81eea3d644f134077
     # via -r requirements.txt
-langchain-core==1.9.2 \
-    --hash=sha256:52d852ce8265d81841e1daf577a641fd39a622f681035f22ce15c76997f17064 \
-    --hash=sha256:db029a1725c307cc2f525d03329e1fccec32f347e0293d9ec5afb58b2f123717
+langchain-core==1.9.3 \
+    --hash=sha256:50793cb59df4c466f0542c0be211f6461f0d49c033f35530003b89145ac3663a \
+    --hash=sha256:a92523cb5010380be076003aab4c08639a420197c9a4a76e120b08d4c5a5dcd6
     # via
     #   langchain
     #   langchain-ollama

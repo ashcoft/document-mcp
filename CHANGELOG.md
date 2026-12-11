@@ -1,6 +1,36 @@
 # CHANGELOG
 
 
+## v0.2.4 (2026-12-11)
+
+### Bug Fixes
+
+- **deps**: Complete langchain-core 1.9.4 lock (langsmith)
+  ([`609190d`](https://github.com/ashcoft/document-mcp/commit/609190de854da4816d192263dc6ecbea078b0c5e))
+
+langchain-core 1.9.4 requires langsmith>=0.16.12,<1.0.0, so the Renovate bump alone left
+  requirements-lock.txt unsatisfiable:
+
+Because langchain-core>=1.9.4 depends on langsmith>=0.16.12,<1.0.0 and you require
+  langsmith==0.16.10, your requirements are unsatisfiable.
+
+Changes: - langsmith 0.16.10 -> 0.16.12 - drop orjson 3.13.0 (0.16.12 replaced it with meteorjson,
+  which the lock already carries for langgraph-sdk 0.4.16; langsmith was the only remaining
+  consumer) - add langsmith to meteorjson's "# via" list
+
+The pin set differs from before by only these entries.
+
+Verified with: uv pip install --dry-run --only-binary :all: --require-hashes -r
+  requirements-lock.txt
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Chores
+
+- **deps**: Update dependency langchain-core to v1.9.4
+  ([`8320e7c`](https://github.com/ashcoft/document-mcp/commit/8320e7c86205f87e0f7a719decbd7055f306c43c))
+
+
 ## v0.2.3 (2026-12-11)
 
 ### Bug Fixes

@@ -1,6 +1,231 @@
 # CHANGELOG
 
 
+## v0.2.3 (2026-12-11)
+
+### Bug Fixes
+
+- **deps**: Complete langgraph 1.3.2 lock (langgraph-sdk, meteorjson)
+  ([`cfe52cc`](https://github.com/ashcoft/document-mcp/commit/cfe52cceaa09e106bf1afccbdd0d8af83c8e3cb6))
+
+langgraph 1.3.2 requires langgraph-sdk>=0.4.16,<0.5.0, so the Renovate bump alone left
+  requirements-lock.txt unsatisfiable:
+
+Because langgraph>=1.3.2 depends on langgraph-sdk>=0.4.16,<0.5.0 and you require
+  langgraph-sdk==0.4.15, your requirements are unsatisfiable.
+
+Changes: - langgraph-sdk 0.4.15 -> 0.4.16 (BSD-3, requires langchain-core>=1.4,<2, which the lock
+  already satisfies) - add meteorjson 3.13.0 (new base dependency of langgraph-sdk 0.4.16) - drop
+  langgraph-sdk from orjson's "# via" list (0.4.16 no longer requires it; orjson stays pinned for
+  langsmith)
+
+The pin set differs from before by only these entries.
+
+Verified with: uv pip install --dry-run --only-binary :all: --require-hashes -r
+  requirements-lock.txt
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Chores
+
+- Re-run security checks
+  ([`66ab1af`](https://github.com/ashcoft/document-mcp/commit/66ab1af20211e9712054bdad2802a547f187ff73))
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+- **deps**: Update dependency @types/node to v26.6.12
+  ([`bc8dd4d`](https://github.com/ashcoft/document-mcp/commit/bc8dd4da1fd2f7f13a7a586ea1531f4b9a07534b))
+
+- **deps**: Update dependency black to v26.12.0
+  ([`b2be1f1`](https://github.com/ashcoft/document-mcp/commit/b2be1f1e82a56ce5382a7ac979dc183c81d13988))
+
+- **deps**: Update dependency cryptography to v51
+  ([`6285210`](https://github.com/ashcoft/document-mcp/commit/62852102401b502de93d5230ee0c75dbbcc11931))
+
+- **deps**: Update dependency fastapi to v0.165.1
+  ([`1f8d159`](https://github.com/ashcoft/document-mcp/commit/1f8d159e624a7bc616f4caf7340d9645df88d342))
+
+- **deps**: Update dependency fastapi to v0.165.2
+  ([`53e5788`](https://github.com/ashcoft/document-mcp/commit/53e57885c3bb1d83c8663dd1a977f99f2e58407b))
+
+- **deps**: Update dependency fastapi to v0.166.0
+  ([`0d9a798`](https://github.com/ashcoft/document-mcp/commit/0d9a798ee8b5628cf2c9700ea055857233d65907))
+
+- **deps**: Update dependency filelock to v4.3.3
+  ([`cff8485`](https://github.com/ashcoft/document-mcp/commit/cff84850b6037c5edc775b35c35e04a43e03c84b))
+
+- **deps**: Update dependency filelock to v4.4.1
+  ([`0a544fe`](https://github.com/ashcoft/document-mcp/commit/0a544fe6b71336a853ed44d6180d19d71bec027e))
+
+- **deps**: Update dependency filelock to v4.4.2
+  ([`aa0dfeb`](https://github.com/ashcoft/document-mcp/commit/aa0dfeb15e4b22cc448f678e774b8a525987ec2c))
+
+- **deps**: Update dependency hf-xet to v1.8.2
+  ([`88d0306`](https://github.com/ashcoft/document-mcp/commit/88d0306683f1bd5cb2ef7f7323048ce6e9056c92))
+
+- **deps**: Update dependency huggingface-hub to v2.7.0
+  ([`f6c7d23`](https://github.com/ashcoft/document-mcp/commit/f6c7d23a247c81f25311761e95dd0e5b634b13ff))
+
+- **deps**: Update dependency idna to v3.21
+  ([`9eb71d3`](https://github.com/ashcoft/document-mcp/commit/9eb71d357e1d60f1fd4abd2b7d813f3d290cf07e))
+
+- **deps**: Update dependency langchain to v1.5.3
+  ([`f60fec2`](https://github.com/ashcoft/document-mcp/commit/f60fec2ef8d1bcd2e9fe68e1590912d44111f7eb))
+
+- **deps**: Update dependency langchain-core to v1.9.1
+  ([`f079baa`](https://github.com/ashcoft/document-mcp/commit/f079baa98eb04998a50e7e052ac090cc3a9ac060))
+
+- **deps**: Update dependency langchain-core to v1.9.2
+  ([`062bc8c`](https://github.com/ashcoft/document-mcp/commit/062bc8c5c995b727b7f2f93ec136ce28b0523176))
+
+- **deps**: Update dependency langchain-core to v1.9.3
+  ([`4287a6b`](https://github.com/ashcoft/document-mcp/commit/4287a6b6c3fc706d16efe20e5e259a6d11e071b9))
+
+- **deps**: Update dependency langgraph to v1.3.0
+  ([`e0a64a9`](https://github.com/ashcoft/document-mcp/commit/e0a64a953ee174c982c134fc72f9d193021efbcf))
+
+- **deps**: Update dependency langgraph to v1.3.1
+  ([`25c69f0`](https://github.com/ashcoft/document-mcp/commit/25c69f0099260b7fc2150984a9b6e7371a3fc4e4))
+
+- **deps**: Update dependency langgraph to v1.3.2
+  ([`4f21348`](https://github.com/ashcoft/document-mcp/commit/4f213484a075f06fb885ab96954a57f011a2a2ae))
+
+- **deps**: Update dependency langgraph-sdk to v0.4.15
+  ([`9d497bb`](https://github.com/ashcoft/document-mcp/commit/9d497bbc850fbea1fe8c60b4c536b3414db93acc))
+
+- **deps**: Update dependency langsmith to v0.16.10
+  ([`3deac76`](https://github.com/ashcoft/document-mcp/commit/3deac76331a27b7c23c56635c36a330ec16dc82f))
+
+- **deps**: Update dependency langsmith to v0.16.8
+  ([`680a60b`](https://github.com/ashcoft/document-mcp/commit/680a60b9d5d002b75459d0974f92eff8ca51f255))
+
+- **deps**: Update dependency langsmith to v0.16.9
+  ([`faf2a9d`](https://github.com/ashcoft/document-mcp/commit/faf2a9d6bd563824132c59d46e1ac76ca129e38a))
+
+- **deps**: Update dependency modelscope-hub to v0.7.3
+  ([`c430b61`](https://github.com/ashcoft/document-mcp/commit/c430b6152d667022d2054952fd96289319705404))
+
+- **deps**: Update dependency narwhals to v2.31.0
+  ([`3ab9ad4`](https://github.com/ashcoft/document-mcp/commit/3ab9ad42005c543f985ded030a637d215e6de2b1))
+
+- **deps**: Update dependency ollama to v0.6.5
+  ([`64de5df`](https://github.com/ashcoft/document-mcp/commit/64de5df02b90e8efc33b84aacdc66ed6bd9de556))
+
+- **deps**: Update dependency opentelemetry-api to v1.46.1
+  ([`e0ada15`](https://github.com/ashcoft/document-mcp/commit/e0ada157d957d914255e2f9035b46a594ba215fe))
+
+- **deps**: Update dependency passlib to v1.9.6
+  ([`5a45611`](https://github.com/ashcoft/document-mcp/commit/5a4561179d606cf505da3a01cea6968c5ef8b589))
+
+- **deps**: Update dependency platformdirs to v4.14.10
+  ([`1ebc6a1`](https://github.com/ashcoft/document-mcp/commit/1ebc6a143c082cf251ac9750a4c13c0ca77356c4))
+
+- **deps**: Update dependency protobuf to v7.37.0
+  ([`8d960ab`](https://github.com/ashcoft/document-mcp/commit/8d960abfd28f93b6fb2a229000ab527ad0e82ca6))
+
+- **deps**: Update dependency pydantic-settings to v2.16.4
+  ([`83497fd`](https://github.com/ashcoft/document-mcp/commit/83497fda9d7189f47f069f5213525a851f3cba2b))
+
+- **deps**: Update dependency regex to v2026.12.2
+  ([`be206a1`](https://github.com/ashcoft/document-mcp/commit/be206a173360004c845b1b20966bf4cfc47a632d))
+
+- **deps**: Update dependency regex to v2026.12.6
+  ([`90f830a`](https://github.com/ashcoft/document-mcp/commit/90f830ab34018b6494abcd5ff9be91ad1b2c2556))
+
+- **deps**: Update dependency regex to v2026.12.8
+  ([`b32b312`](https://github.com/ashcoft/document-mcp/commit/b32b31235d4158370781b043de4711e846ba0c67))
+
+- **deps**: Update dependency scikit-learn to v1.10.0
+  ([`2a7cf4e`](https://github.com/ashcoft/document-mcp/commit/2a7cf4eb1b939a07ef31a5b261da892241e0dc42))
+
+- **deps**: Update dependency sqlalchemy to v2.1.10
+  ([`87d268e`](https://github.com/ashcoft/document-mcp/commit/87d268efe847a7fb577800cb27ebc8624e2c503a))
+
+- **deps**: Update dependency transformers to v5.27.0
+  ([`d4a9dbc`](https://github.com/ashcoft/document-mcp/commit/d4a9dbc6447b4b2f044e07fee3c4590ea0cf4012))
+
+- **deps**: Update dependency uvicorn to v0.56.0
+  ([`62a257c`](https://github.com/ashcoft/document-mcp/commit/62a257c119713ca127061f489283f49fea0011a3))
+
+- **deps**: Update dependency uvloop to v0.24.0
+  ([`324d59d`](https://github.com/ashcoft/document-mcp/commit/324d59d711db8fb12a84374dccb9f110f8facff5))
+
+- **deps**: Update dependency vite to v8.4.2
+  ([`56ffab3`](https://github.com/ashcoft/document-mcp/commit/56ffab3883a0e9cdba47cd47d567cb71d1a3fa2c))
+
+- **deps**: Update dependency vue to v3.5.47
+  ([`fbbe8ee`](https://github.com/ashcoft/document-mcp/commit/fbbe8eef370509fe7273fc0630f6453e88d69fec))
+
+- **deps**: Update dependency vue-tsc to v3.4.0
+  ([`7005c79`](https://github.com/ashcoft/document-mcp/commit/7005c79a15ddc27f1234f8f58aec449c4629a1cb))
+
+- **deps**: Update dependency vue-tsc to v3.4.1
+  ([`d470059`](https://github.com/ashcoft/document-mcp/commit/d4700590f909b0c77c272cdefc50ae6d6932a73c))
+
+- **deps**: Update dependency vuetify to v4.4.0
+  ([`65c57a1`](https://github.com/ashcoft/document-mcp/commit/65c57a1fd960a240f4bbaa34942ace439d332723))
+
+- **deps**: Update dependency wcwidth to v0.9.6
+  ([`ae941d3`](https://github.com/ashcoft/document-mcp/commit/ae941d35fe6dc4ed3e61a3a7927612e7dd99c469))
+
+- **deps**: Update dependency zstandard to v0.26.0
+  ([`b2abaeb`](https://github.com/ashcoft/document-mcp/commit/b2abaebb5580ea9796ad906676d747ba3e4b14b0))
+
+- **deps**: Update httpx2-httpcore2 to v2.18.0
+  ([`47a33b9`](https://github.com/ashcoft/document-mcp/commit/47a33b92d559a93967033614da373f573bf132e2))
+
+- **deps**: Update httpx2-httpcore2 to v2.18.1
+  ([`3d509cc`](https://github.com/ashcoft/document-mcp/commit/3d509cc83418ddaf96992af1f485582574d03560))
+
+- **renovate**: Drop stale huggingface-hub pin
+  ([`953959c`](https://github.com/ashcoft/document-mcp/commit/953959c3a5a57616dc718b450e6d6f2c75ea1d2e))
+
+sentence-transformers 6.3.0 caps huggingface-hub at <3.0.0 and tokenizers 0.23.3 caps it at <3.0, so
+  the enabled:false rule built on the older <2.0 caps no longer describes reality -- it only blocks
+  legitimate updates. transformers 5.26.0 requires huggingface-hub>=2.4.0, which this rule would
+  have prevented us from satisfying (see #1105).
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+- **renovate**: Group paddleocr and paddlex updates
+  ([`dbc67cc`](https://github.com/ashcoft/document-mcp/commit/dbc67cc2e79a04524d6d90fd0a580762385bfac0))
+
+paddleocr constrains paddlex to a narrow range (3.7.0 -> <3.8.0, 3.8.0 -> >=3.8.0,<3.9.0). Renovate
+  bumping paddlex alone made requirements-lock.txt unsatisfiable and broke Docker Build in #1104.
+  Grouping the two packages keeps them moving together.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Continuous Integration
+
+- Fail fast when requirements-lock.txt cannot be resolved
+  ([`f1fa554`](https://github.com/ashcoft/document-mcp/commit/f1fa5543973ef4145c03e17286921bbe954db59d))
+
+An unsatisfiable lock currently surfaces only after the ~6 minute Docker Build, buried in the buildx
+  log (see #1104, #1105). Add a job that runs the same resolver and flags as the Dockerfile with
+  --dry-run, so a broken lock fails in seconds with the "Because X depends on Y" explanation.
+
+Python is pinned to 3.13 to match the Dockerfile base image: the lock is resolved with environment
+  markers, so a different interpreter can select different artifacts (paddlepaddle only ships cp313
+  wheels).
+
+Docker Build now needs [test, lock], so a bad lock fails before the image build starts.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+- Resolve the lock inside the build image
+  ([`1868b10`](https://github.com/ashcoft/document-mcp/commit/1868b105d46bfe40ac51cffe3e0cb5e6b8bfcb63))
+
+The lock job ran on the Ubuntu runner with setup-python. uv selects artifacts from the running
+  platform, and the runner's glibc is newer than python:3.13-slim's, so a wheel accepted there could
+  still be unavailable when the image is built - the check would pass and the build would fail.
+
+Run the job in the same image as the Dockerfile, which also removes the setup-python step and the
+  interpreter-mismatch caveat it carried.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+
 ## v0.2.2 (2026-12-04)
 
 ### Bug Fixes

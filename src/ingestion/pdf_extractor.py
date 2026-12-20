@@ -5,6 +5,7 @@ from pathlib import Path
 
 from src.common.constants import NATIVE_TEXT_THRESHOLD
 from src.common.exceptions import ParseError
+from src.common.pdf_render import extract_pdf_text
 from src.ocr.confidence import ConfidenceGate
 from src.ocr.engine import ocr_engine
 
@@ -14,7 +15,7 @@ logger = logging.getLogger(__name__)
 class PDFExtractor:
     """
     PDF extractor with native text extraction and OCR fallback.
-    Uses pdfplumber/PyMuPDF for native text; triggers OCR when text is sparse.
+    Uses pdfplumber for native text and PDFium as the fallback; triggers OCR when text is sparse.
     """
 
     def __init__(self):
@@ -68,7 +69,7 @@ class PDFExtractor:
 
     def _extract_native_text(self, file_path: Path) -> tuple[str, int]:
         """
-        Extract native text from PDF using pdfplumber and PyMuPDF.
+        Extract native text from PDF using pdfplumber, with PDFium as fallback.
 
         Args:
             file_path: Path to PDF file
@@ -99,18 +100,18 @@ class PDFExtractor:
                             text_parts.append(f"\n[Table on Page {i}]\n{table_text}")
 
         except ImportError:
-            logger.warning("pdfplumber not available, using PyMuPDF only")
-            page_count = self._extract_with_pymupdf(file_path, text_parts)
+            logger.warning("pdfplumber not available, using PDFium only")
+            page_count = self._extract_with_pdfium(file_path, text_parts)
 
         except Exception as e:
-            logger.warning(f"pdfplumber extraction failed: {e}, trying PyMuPDF")
-            page_count = self._extract_with_pymupdf(file_path, text_parts)
+            logger.warning(f"pdfplumber extraction failed: {e}, trying PDFium")
+            page_count = self._extract_with_pdfium(file_path, text_parts)
 
         return "\n".join(text_parts), page_count
 
-    def _extract_with_pymupdf(self, file_path: Path, text_parts: list[str]) -> int:
+    def _extract_with_pdfium(self, file_path: Path, text_parts: list[str]) -> int:
         """
-        Extract text using PyMuPDF as fallback.
+        Extract text using PDFium when pdfplumber is unavailable or fails.
 
         Args:
             file_path: Path to PDF file
@@ -119,18 +120,9 @@ class PDFExtractor:
         Returns:
             Page count
         """
-        import fitz  # PyMuPDF
-
-        doc = fitz.open(file_path)
-        page_count = len(doc)
-
-        for i in range(page_count):
-            page = doc[i]
-            text = page.get_text()
-            if text:
-                text_parts.append(f"\n[Page {i + 1}]\n{text}")
-
-        doc.close()
+        text, page_count = extract_pdf_text(file_path)
+        if text:
+            text_parts.append(text)
         return page_count
 
     def _format_table(self, table: list[list]) -> str:

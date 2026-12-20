@@ -1,6 +1,206 @@
 # CHANGELOG
 
 
+## v0.2.5 (2026-12-20)
+
+### Bug Fixes
+
+- **deps**: Render PDFs with PDFium instead of PyMuPDF
+  ([`c6673ff`](https://github.com/ashcoft/document-mcp/commit/c6673ff050403690905b4050e5e40d81ac073c44))
+
+PyMuPDF and its add-ons (pymupdf-layout, pymupdf4llm) ship under AGPL-3.0 or Artifex's commercial
+  terms. This project is proprietary, so neither option is usable: AGPL would force source
+  disclosure on network use, and the commercial licence is a paid agreement we do not hold.
+
+Replace the three fitz call sites with src/common/pdf_render.py, built on pypdfium2
+  (Apache-2.0/BSD-3-Clause, already present via pdfplumber and paddlex). Rendering and text
+  extraction keep the same behaviour and the same [Page N] markers, so downstream parsing is
+  unchanged.
+
+Drop pymupdf from requirements.txt and remove it plus its now-orphaned transitives (pymupdf-layout,
+  pymupdf4llm, onnxruntime, tabulate, flatbuffers) from the hash-pinned lock.
+
+Add tests covering render/extract on a generated PDF, and a dependency policy test that fails if
+  PyMuPDF or fitz comes back.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Chores
+
+- **deps**: Update dependency @playwright/test to v1.66.0
+  ([`286c79d`](https://github.com/ashcoft/document-mcp/commit/286c79d7226fdbfb668970d800d6ecddc7d8082a))
+
+- **deps**: Update dependency @playwright/test to v1.66.1
+  ([`7226fa0`](https://github.com/ashcoft/document-mcp/commit/7226fa09b48441293fe4f79e4146732a3739c0e3))
+
+- **deps**: Update dependency @vitejs/plugin-vue to v6.1.2
+  ([`357a50b`](https://github.com/ashcoft/document-mcp/commit/357a50b1164865345731d38d0a5d07518b20022f))
+
+- **deps**: Update dependency bce-python-sdk to v0.9.87
+  ([`ffbdc5a`](https://github.com/ashcoft/document-mcp/commit/ffbdc5a738a8a0872fda523bca1801cb0d167c2b))
+
+- **deps**: Update dependency cuda-pathfinder to v1.10.1
+  ([`0b97d8e`](https://github.com/ashcoft/document-mcp/commit/0b97d8ef18313812606bdb856031b96a99af1898))
+
+- **deps**: Update dependency fastapi to v0.168.0
+  ([`4a62151`](https://github.com/ashcoft/document-mcp/commit/4a621518510cdcb880aa93655b171e791a9881a3))
+
+- **deps**: Update dependency fastapi to v0.168.1
+  ([`45106f7`](https://github.com/ashcoft/document-mcp/commit/45106f7d2baf6f61b901a7811035482e32b36556))
+
+- **deps**: Update dependency fastapi to v0.168.3
+  ([`face55f`](https://github.com/ashcoft/document-mcp/commit/face55fa0b8a95e8970bfe48ea6e98a984a2b472))
+
+- **deps**: Update dependency filelock to v4.5.1
+  ([`f776a96`](https://github.com/ashcoft/document-mcp/commit/f776a966c211ac722775383d75d25e70843be335))
+
+- **deps**: Update dependency filelock to v4.5.3
+  ([#1180](https://github.com/ashcoft/document-mcp/pull/1180),
+  [`9a6d72e`](https://github.com/ashcoft/document-mcp/commit/9a6d72eb7e251e8fe41cb2d8ba691a592a826111))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency flatbuffers to v26
+  ([#1178](https://github.com/ashcoft/document-mcp/pull/1178),
+  [`c33261f`](https://github.com/ashcoft/document-mcp/commit/c33261f555f0e10dbff7a612634fe1bab99b42d4))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency idna to v3.22
+  ([#1174](https://github.com/ashcoft/document-mcp/pull/1174),
+  [`2b29eb6`](https://github.com/ashcoft/document-mcp/commit/2b29eb611045aa38311656db436b796d06426ceb))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency kernels to v0.19.3
+  ([`05c1a87`](https://github.com/ashcoft/document-mcp/commit/05c1a87f8569b7523cdcf6ffd4baa63cb4f6dace))
+
+- **deps**: Update dependency langchain to v1.6.0
+  ([#1175](https://github.com/ashcoft/document-mcp/pull/1175),
+  [`3b6ac1b`](https://github.com/ashcoft/document-mcp/commit/3b6ac1b9e877891292738bd272873b1d61ad3052))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency langchain-core to v1.9.5
+  ([`a17cadf`](https://github.com/ashcoft/document-mcp/commit/a17cadf5c5e5445cb046aaafff1f48d2b5d6c10e))
+
+- **deps**: Update dependency langgraph to v1.3.3
+  ([#1176](https://github.com/ashcoft/document-mcp/pull/1176),
+  [`a16078d`](https://github.com/ashcoft/document-mcp/commit/a16078de4dfc6f694c7cb7d16be0cbf56ce20df5))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency langgraph-sdk to v0.4.17
+  ([`308b7a3`](https://github.com/ashcoft/document-mcp/commit/308b7a3da032a5816cf5351eb465ad8bb3673847))
+
+- **deps**: Update dependency opentelemetry-api to v1.46.2
+  ([`190bfa1`](https://github.com/ashcoft/document-mcp/commit/190bfa1ccf37e1db8dac4c57911ddbdb3f05b0d8))
+
+- **deps**: Update dependency pinia to v4.1.1
+  ([`731e585`](https://github.com/ashcoft/document-mcp/commit/731e58565f6a1f2dfd60831e8c79c7bedb18c6be))
+
+- **deps**: Update dependency protobuf to v7.37.1
+  ([`c05359d`](https://github.com/ashcoft/document-mcp/commit/c05359d656dc4bf7de191201f5bcd89bbf2d4bcd))
+
+- **deps**: Update dependency pycryptodome to v4.8.0
+  ([#1183](https://github.com/ashcoft/document-mcp/pull/1183),
+  [`36c4ae7`](https://github.com/ashcoft/document-mcp/commit/36c4ae7be95c5dcd2b33ec660032f182ef3580e9))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency pyparsing to v3.3.4
+  ([`bcf9048`](https://github.com/ashcoft/document-mcp/commit/bcf9048959ba466e43ce858c02b5a0211a3bcdd1))
+
+- **deps**: Update dependency python-multipart to v0.0.37
+  ([`5c4d5ba`](https://github.com/ashcoft/document-mcp/commit/5c4d5badad520159e706baba01da24aae0d61259))
+
+- **deps**: Update dependency redis to v8.2.1
+  ([`5bb5479`](https://github.com/ashcoft/document-mcp/commit/5bb54796dfa19bc5dd80b508ee55b754bb8e0796))
+
+- **deps**: Update dependency regex to v2026.12.10
+  ([`bfbe4ac`](https://github.com/ashcoft/document-mcp/commit/bfbe4acce5c89931dc25b10a48eb799b11776814))
+
+- **deps**: Update dependency regex to v2026.12.19
+  ([`3cea7e1`](https://github.com/ashcoft/document-mcp/commit/3cea7e10219daf636529238361b291afd262bbc4))
+
+- **deps**: Update dependency ruff to v0.17.7
+  ([`5bf9fbd`](https://github.com/ashcoft/document-mcp/commit/5bf9fbd0581d71d9acaf6daf4eb1ada909ec91db))
+
+- **deps**: Update dependency ruff to v0.17.8
+  ([`461ecfb`](https://github.com/ashcoft/document-mcp/commit/461ecfb995dfcb535480da3a4612662653bbe6c5))
+
+- **deps**: Update dependency sse-starlette to v3.7.2
+  ([#1181](https://github.com/ashcoft/document-mcp/pull/1181),
+  [`44a1527`](https://github.com/ashcoft/document-mcp/commit/44a1527e89352b178aa4392cc25524f48e7aec3d))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency sse-starlette to v3.8.0
+  ([#1182](https://github.com/ashcoft/document-mcp/pull/1182),
+  [`824bdec`](https://github.com/ashcoft/document-mcp/commit/824bdecbdc1a2f3bed385cd41ae9fe190f35098d))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency tqdm to v4.70.2
+  ([`bcee4d7`](https://github.com/ashcoft/document-mcp/commit/bcee4d7b3a8d6d5bd5e5fb78c34d8f986f8bf0b8))
+
+- **deps**: Update dependency transformers to v5.27.1
+  ([`ae9b6ea`](https://github.com/ashcoft/document-mcp/commit/ae9b6ea3a69d11122497c963701f29873e6181a2))
+
+- **deps**: Update dependency typer to v0.29.5
+  ([`fe40e12`](https://github.com/ashcoft/document-mcp/commit/fe40e12bb236ec4eff0123f14684e7c2d3b4a41d))
+
+- **deps**: Update dependency urllib3 to v2.8.1
+  ([`d87a0d4`](https://github.com/ashcoft/document-mcp/commit/d87a0d43c117676e22ec50013886443924f5b59f))
+
+- **deps**: Update dependency vite to v8.4.4
+  ([`0c5c333`](https://github.com/ashcoft/document-mcp/commit/0c5c333947090209223621e85a5b9deb30059851))
+
+- **deps**: Update dependency vue to v3.5.48
+  ([`fbd692d`](https://github.com/ashcoft/document-mcp/commit/fbd692db318a73b6b486e74712310441d7654e2e))
+
+- **deps**: Update dependency vue-router to v5.7.1
+  ([#1177](https://github.com/ashcoft/document-mcp/pull/1177),
+  [`de21623`](https://github.com/ashcoft/document-mcp/commit/de21623c603fa05713dcdc7ac0b3f72a8477f8a9))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+- **deps**: Update dependency vue-router to v5.7.6
+  ([`3fffd97`](https://github.com/ashcoft/document-mcp/commit/3fffd97d4657c62498d88bf480fa0965efc4cab2))
+
+- **deps**: Update dependency vue-tsc to v3.4.3
+  ([`e7ccb8e`](https://github.com/ashcoft/document-mcp/commit/e7ccb8e964de7f2c8ddc7c4b2de39c1479b7ec6f))
+
+- **deps**: Update dependency vuetify to v4.4.1
+  ([`e55a2e6`](https://github.com/ashcoft/document-mcp/commit/e55a2e624ba8d197047dbd63cfd740e97d1f7864))
+
+- **deps**: Update dependency xlsxwriter to v3.3.6
+  ([#1184](https://github.com/ashcoft/document-mcp/pull/1184),
+  [`02dd787`](https://github.com/ashcoft/document-mcp/commit/02dd787be0715fb949e2daed038a0e6951921026))
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+### Code Style
+
+- Apply black to dependency policy test
+  ([`ecbf195`](https://github.com/ashcoft/document-mcp/commit/ecbf1958c765fdffef3b5681e8ae5636902bf827))
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Testing
+
+- Install PDF test dependencies in CI
+  ([`c1a785c`](https://github.com/ashcoft/document-mcp/commit/c1a785c697b3587ed131835146654879630af2fd))
+
+The new PDF tests need Pillow and pypdfium2, which the minimal test job did not install, so
+  collection failed with ModuleNotFoundError: PIL.
+
+Add both wheels to the test job and make the module skip cleanly when they are absent, so a bare
+  local environment does not break collection.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+
 ## v0.2.4 (2026-12-11)
 
 ### Bug Fixes

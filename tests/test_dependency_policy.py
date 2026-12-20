@@ -24,9 +24,9 @@ def test_requirements_txt_has_no_copyleft_pdf_engine():
         if not stripped or stripped.startswith("#"):
             continue
         name = _package_name(stripped)
-        assert not name.startswith(BANNED_PREFIXES), (
-            f"{name} is AGPL-3.0/proprietary; use pypdfium2 instead"
-        )
+        assert not name.startswith(
+            BANNED_PREFIXES
+        ), f"{name} is AGPL-3.0/proprietary; use pypdfium2 instead"
 
 
 def test_lockfile_has_no_copyleft_pdf_engine():

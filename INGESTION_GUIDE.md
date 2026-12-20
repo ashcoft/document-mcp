@@ -84,7 +84,7 @@ All are tagged with discipline: **ELC (Electrical)**
 
 For each PDF, the system will:
 
-1. **Extract native text** using pdfplumber/PyMuPDF
+1. **Extract native text** using pdfplumber, falling back to PDFium
 2. **Check if OCR is needed** (if < 50 chars per page)
 3. **Run OCR** with PaddleOCR/Tesseract if needed (300 DPI)
 4. **Parse structured data**:

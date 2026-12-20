@@ -6,7 +6,7 @@ pydantic-settings==2.16.4
 
 # Utilities
 python-dotenv==1.2.4
-python-multipart==0.0.34
+python-multipart==0.0.37
 httpx==0.29.0
 websockets==17.4
 pyjwt==2.15.1

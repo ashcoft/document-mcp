@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 class PDFExtractor:
     """
     PDF extractor with native text extraction and OCR fallback.
-    Uses pdfplumber/PyMuPDF for native text; triggers OCR when text is sparse.
+    Uses pdfplumber/pypdf for native text; triggers OCR when text is sparse.
     """
 
     def __init__(self):
@@ -68,7 +68,7 @@ class PDFExtractor:
 
     def _extract_native_text(self, file_path: Path) -> tuple[str, int]:
         """
-        Extract native text from PDF using pdfplumber and PyMuPDF.
+        Extract native text from PDF using pdfplumber and pypdf.
 
         Args:
             file_path: Path to PDF file
@@ -99,18 +99,18 @@ class PDFExtractor:
                             text_parts.append(f"\n[Table on Page {i}]\n{table_text}")
 
         except ImportError:
-            logger.warning("pdfplumber not available, using PyMuPDF only")
-            page_count = self._extract_with_pymupdf(file_path, text_parts)
+            logger.warning("pdfplumber not available, using pypdf only")
+            page_count = self._extract_with_pypdf(file_path, text_parts)
 
         except Exception as e:
-            logger.warning(f"pdfplumber extraction failed: {e}, trying PyMuPDF")
-            page_count = self._extract_with_pymupdf(file_path, text_parts)
+            logger.warning(f"pdfplumber extraction failed: {e}, trying pypdf")
+            page_count = self._extract_with_pypdf(file_path, text_parts)
 
         return "\n".join(text_parts), page_count
 
-    def _extract_with_pymupdf(self, file_path: Path, text_parts: list[str]) -> int:
+    def _extract_with_pypdf(self, file_path: Path, text_parts: list[str]) -> int:
         """
-        Extract text using PyMuPDF as fallback.
+        Extract text using pypdf as fallback.
 
         Args:
             file_path: Path to PDF file
@@ -119,18 +119,16 @@ class PDFExtractor:
         Returns:
             Page count
         """
-        import fitz  # PyMuPDF
+        from pypdf import PdfReader
 
-        doc = fitz.open(file_path)
-        page_count = len(doc)
+        reader = PdfReader(str(file_path))
+        page_count = len(reader.pages)
 
-        for i in range(page_count):
-            page = doc[i]
-            text = page.get_text()
+        for i, page in enumerate(reader.pages, 1):
+            text = page.extract_text() or ""
             if text:
-                text_parts.append(f"\n[Page {i + 1}]\n{text}")
+                text_parts.append(f"\n[Page {i}]\n{text}")
 
-        doc.close()
         return page_count
 
     def _format_table(self, table: list[list]) -> str:

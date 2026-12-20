@@ -1,6 +1,5 @@
 """CAD extractor for DWG/DXF files using ODA File Converter and ezdxf."""
 
-import io
 import logging
 import subprocess  # nosec: B404 - subprocess used only to call ODA File Converter from a fixed allowlist of known install paths, no shell=True, 5min timeout
 import tempfile
@@ -10,6 +9,7 @@ from PIL import Image
 
 from src.common.constants import OCR_FALLBACK_DPI
 from src.common.exceptions import IngestionError, OCRError
+from src.common.pdf_render import render_pdf_page
 from src.ocr.confidence import ConfidenceGate
 from src.ocr.engine import ocr_engine
 
@@ -313,7 +313,7 @@ class CADExtractor:
             Extraction results
         """
         try:
-            # Convert to image using PyMuPDF or PIL
+            # Convert to image using PDFium or PIL
             image = self._render_cad_to_image(file_path, dpi=OCR_FALLBACK_DPI)
 
             # Perform OCR
@@ -347,30 +347,17 @@ class CADExtractor:
             PIL Image
         """
         try:
-            import fitz  # PyMuPDF
-
             # Try to open as PDF first (some CAD files are PDFs)
             try:
-                doc = fitz.open(file_path)
-                if len(doc) > 0:
-                    page = doc[0]
-                    mat = fitz.Matrix(dpi / 72, dpi / 72)
-                    pix = page.get_pixmap(matrix=mat)
-                    img_bytes = pix.tobytes("png")
-                    doc.close()
-                    from PIL import Image
-
-                    return Image.open(io.BytesIO(img_bytes))
+                return render_pdf_page(file_path, page_number=1, dpi=dpi)
             except Exception as e:
                 logger.debug(f"PDF rendering failed, falling back to PIL: {e}")
 
             # Fallback: use PIL to open image files
-            from PIL import Image
-
             return Image.open(file_path)
 
         except ImportError:
-            raise OCRError("PyMuPDF or PIL required for CAD rendering")
+            raise OCRError("PDFium or PIL required for CAD rendering")
         except Exception as e:
             raise OCRError(f"CAD rendering failed: {e}")
 

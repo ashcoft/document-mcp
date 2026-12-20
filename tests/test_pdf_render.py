@@ -4,7 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from src.common.pdf_render import extract_pdf_text, pdf_page_count, render_pdf_page
+pytest.importorskip("PIL")
+pytest.importorskip("pypdfium2")
+
+from src.common.pdf_render import (  # noqa: E402
+    extract_pdf_text,
+    pdf_page_count,
+    render_pdf_page,
+)
 
 
 def _build_pdf(text: str = "Hello PDFium", pages: int = 1) -> bytes:

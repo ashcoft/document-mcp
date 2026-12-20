@@ -1,6 +1,5 @@
 """OCR engine with PaddleOCR primary and Tesseract fallback."""
 
-import io
 import logging
 from pathlib import Path
 
@@ -11,6 +10,7 @@ from PIL import Image
 
 from src.common.constants import OCR_CONFIDENCE_THRESHOLD
 from src.common.exceptions import OCRError
+from src.common.pdf_render import render_pdf_page
 from src.config.settings import settings
 
 logger = logging.getLogger(__name__)
@@ -207,25 +207,11 @@ class OCREngine:
             PIL Image of the rendered page
         """
         try:
-            import fitz  # PyMuPDF
+            return render_pdf_page(file_path, page_number=page_number, dpi=dpi)
 
-            doc = fitz.open(file_path)
-            page = doc[page_number - 1]  # Convert to 0-indexed
-
-            # Render at specified DPI
-            mat = fitz.Matrix(dpi / 72, dpi / 72)  # 72 is default PDF DPI
-            pix = page.get_pixmap(matrix=mat)
-
-            # Convert to PIL Image
-            img_bytes = pix.tobytes("png")
-            image = Image.open(io.BytesIO(img_bytes))
-
-            doc.close()
-            return image
-
-        except ImportError:
-            logger.error("PyMuPDF not installed. Cannot render PDF pages.")
-            raise OCRError("PyMuPDF is required for PDF rendering")
+        except ImportError as e:
+            logger.error("PDFium backend not installed. Cannot render PDF pages.")
+            raise OCRError("pypdfium2 is required for PDF rendering") from e
         except Exception as e:
             logger.error(f"Failed to render page {page_number}: {e}")
             raise OCRError(f"PDF rendering failed: {e}")

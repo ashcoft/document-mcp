@@ -1,6 +1,41 @@
 # CHANGELOG
 
 
+## v0.2.6 (2026-12-20)
+
+### Bug Fixes
+
+- **deps**: Move langgraph-prebuilt and langgraph-checkpoint with langgraph
+  ([`4852696`](https://github.com/ashcoft/document-mcp/commit/48526963550acc88751fea8ce3fc7958894decc6))
+
+langgraph 1.3.5 requires langgraph-prebuilt>=1.2.0,<1.3.0 and langgraph-checkpoint>=4.4.1,<5.0.0,
+  but the lock still pinned langgraph-prebuilt 1.1.3 and langgraph-checkpoint 4.3.2, so `uv pip
+  install --require-hashes -r requirements-lock.txt` failed with "No solution found".
+
+Bump both to the versions langgraph 1.3.5 asks for, with the published hashes. Verified with the
+  same command the workflow runs: `uv pip install --system --dry-run --only-binary :all:
+  --require-hashes -r requirements-lock.txt` now resolves.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Chores
+
+- **deps**: Update dependency filelock to v4.7.0
+  ([`cc13508`](https://github.com/ashcoft/document-mcp/commit/cc135083934e8a301598a184d1bc36b57fa7ca1e))
+
+- **deps**: Update dependency huggingface-hub to v2.8.0
+  ([`863aa1d`](https://github.com/ashcoft/document-mcp/commit/863aa1d7900fa014dc7f647f23527331c9b0d9f1))
+
+- **deps**: Update dependency langgraph to v1.3.5
+  ([`0c357f1`](https://github.com/ashcoft/document-mcp/commit/0c357f1efc67aad267daf7753aafc27fabb607b1))
+
+- **deps**: Update dependency vue-tsc to v3.4.4
+  ([`416963c`](https://github.com/ashcoft/document-mcp/commit/416963c2c63e7f44fa22c4fee4666d297fb2a08e))
+
+- **deps**: Update dependency xlsxwriter to v3.3.7
+  ([`a9a4760`](https://github.com/ashcoft/document-mcp/commit/a9a47604dfc00be38905b5bbdbb56d50728e0d10))
+
+
 ## v0.2.5 (2026-12-20)
 
 ### Bug Fixes

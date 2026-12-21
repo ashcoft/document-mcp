@@ -1792,9 +1792,9 @@ langchain==1.6.0 \
     --hash=sha256:adf42e8cd619311b518ca8a1a588ad39d2fa89e05bad9187b3a9cb06d84d97b1 \
     --hash=sha256:efbdc7889c4b30a81da02bbc8387cf54b4c98b0abbecccebaa8f2f6a5815bcdc
     # via -r requirements.txt
-langchain-core==1.9.5 \
-    --hash=sha256:4547d020187d68b430185647b6ab07ae9005a422e42e4d7198b50b9e4e33be3f \
-    --hash=sha256:85b500f1b685dcd2999b4a34e5764d46f2bcd51c8c1266e1157f61dc8169b7a2
+langchain-core==1.9.6 \
+    --hash=sha256:d9ea6c5c1740cebb045b0f9d7bf05108d751ffcc97864ace27de62507048d275 \
+    --hash=sha256:da9ae579615a3b4fc03f98d8df7be08d5889efad06a08eb9fc96ab2020fb62ec
     # via
     #   langchain
     #   langchain-ollama

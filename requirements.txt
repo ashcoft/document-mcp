@@ -24,6 +24,11 @@ pypdfium2==5.16.0
 pdfplumber==0.11.11
 ezdxf==1.4.5
 pytesseract==0.3.13
+# CVE-2026-137940: ImageMath integer division/modulo can raise a hardware
+# exception on a crafted mode-I image. There is no fixed release yet (13.0.0 is
+# the newest on PyPI and the advisory lists no patched version), and this repo
+# never imports ImageMath, so the vulnerable path is unreachable. Keep the exact
+# pin and bump it as soon as 13.0.1 ships.
 Pillow==13.0.0
 # numpy is capped by paddlex (via paddleocr), which requires numpy>=1.24,<2.4.
 # Do not bump past <2.4 until a paddlex release supports numpy 2.5+.

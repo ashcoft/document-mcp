@@ -20,7 +20,7 @@ paddlepaddle==3.3.1
 # PDF rendering/text goes through PDFium (Apache-2.0/BSD-3). Do not add PyMuPDF or
 # its add-ons (pymupdf-layout, pymupdf4llm): they are AGPL-3.0 or paid-proprietary,
 # which this project's proprietary licence cannot satisfy.
-pypdfium2==5.15.2
+pypdfium2==5.16.0
 pdfplumber==0.11.11
 ezdxf==1.4.5
 pytesseract==0.3.13

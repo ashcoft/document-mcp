@@ -1,6 +1,48 @@
 # CHANGELOG
 
 
+## v0.2.7 (2026-12-22)
+
+### Bug Fixes
+
+- **deps**: Align mcp-types with mcp 2.4.0 in the lock file
+  ([`4072941`](https://github.com/ashcoft/document-mcp/commit/40729417c885e308101b7782b5b99a7a29fb74be))
+
+mcp 2.4.0 pins mcp-types==2.4.0, so the generated lock kept an unsatisfiable mcp-types==2.3.0
+  requirement.
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Chores
+
+- **deps**: Update dependency fastapi to v0.168.4
+  ([`e35ffc9`](https://github.com/ashcoft/document-mcp/commit/e35ffc9f65d5b5a8eb85588039f7e49975c90957))
+
+- **deps**: Update dependency jsonpatch to v1.49
+  ([`5cf8c7d`](https://github.com/ashcoft/document-mcp/commit/5cf8c7df26b236a79e44fdf0b6b487baa5ef3531))
+
+- **deps**: Update dependency langchain to v1.7.1
+  ([`5d017a8`](https://github.com/ashcoft/document-mcp/commit/5d017a88211ae371e1c1a9613dbbbb2eddb0e3a1))
+
+- **deps**: Update dependency langchain-core to v1.9.6
+  ([`1a21bea`](https://github.com/ashcoft/document-mcp/commit/1a21beaac4176fe976d197f745a878ecb1042995))
+
+- **deps**: Update dependency langsmith to v0.18.2
+  ([`b7f0940`](https://github.com/ashcoft/document-mcp/commit/b7f0940dd2d3c881f11196087c97cedfe5b52ea5))
+
+- **deps**: Update dependency markdown-it-py to v4.4.0
+  ([`64eea0d`](https://github.com/ashcoft/document-mcp/commit/64eea0db10eed5f342ad764ec7cd1ac380cdb892))
+
+- **deps**: Update dependency mcp to v2.4.0
+  ([`99e5d8b`](https://github.com/ashcoft/document-mcp/commit/99e5d8bb7d5eb133a6a91a891114e45f8c4ae8f6))
+
+- **deps**: Update dependency multidict to v7.3.0
+  ([`c135271`](https://github.com/ashcoft/document-mcp/commit/c13527164e4b1ec7a462da42b842c7df51f95621))
+
+- **deps**: Update dependency vite to v8.4.5
+  ([`f1967e0`](https://github.com/ashcoft/document-mcp/commit/f1967e06e497ba0a5a2449960b7558295c799ea2))
+
+
 ## v0.2.6 (2026-12-20)
 
 ### Bug Fixes

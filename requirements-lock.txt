@@ -1149,8 +1149,8 @@ cuda-bindings==13.4.4 \
     --hash=sha256:f5bf66473514863aeede6cdefd887e6e22d74dbbac0933cd166ab4498935d04e \
     --hash=sha256:f8ac692e0377c51d0bda32ae6782caafa007a5de171571ac844e616391c89a16
     # via torch
-cuda-pathfinder==1.10.1 \
-    --hash=sha256:54c5ae13b720864004609693c8db3f239e64ff16639a47a183ca85796e94605e
+cuda-pathfinder==1.10.2 \
+    --hash=sha256:8852df4715c81592b3eda8aa51dc5c1303116507eda5f4e0250305628ae8c8af
     # via cuda-bindings
 cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2 \
     --hash=sha256:d12edc1aad1356236a2ee10c0d794b1aff5d3e79bfeca54867c3bb8e5afd87b0

@@ -1,6 +1,93 @@
 # CHANGELOG
 
 
+## v0.2.8 (2026-12-24)
+
+### Bug Fixes
+
+- **deps**: Align mcp-types with mcp 2.4.1 in the lock file
+  ([`d0a5094`](https://github.com/ashcoft/document-mcp/commit/d0a50949df51b240bd37114fe10a3e6a75d5d831))
+
+mcp 2.4.1 pins mcp-types==2.4.1, so the lock kept an unsatisfiable mcp-types==2.4.0. Hashes taken
+  from PyPI for both artifacts.
+
+Assisted-by: OpenHands:deepseek-v4.1-flash
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+- **deps**: Regenerate the lock for torch 2.16.0
+  ([`9739283`](https://github.com/ashcoft/document-mcp/commit/9739283f2bec975e26ec54a825735d4f5625948f))
+
+torch 2.16.0 pins its own CUDA stack (nvidia-cublas 13.4.3.11, cudnn 9.28.1.4, cusolver 12.2.0.11,
+  cusparselt 0.8.1.post1, nccl 2.32.3, nvshmem 3.8.0) and asks for cuda-toolkit without the
+  cublas/cusolver extras, so the old extras pinned nvidia-cublas 13.4.1.3 and the resolution failed.
+  Regenerated with pip-compile.
+
+The recompile also dropped greenlet, which SQLAlchemy only ships through the asyncio extra; this
+  project uses create_async_engine, so requirements.txt now asks for sqlalchemy[asyncio] and the
+  lock keeps greenlet.
+
+Assisted-by: OpenHands:deepseek-v4.1-flash
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+### Chores
+
+- **deps**: Record the Pillow advisory that has no fix yet
+  ([`e7f025d`](https://github.com/ashcoft/document-mcp/commit/e7f025d9a955f4653b1f4e13ba0154109d7d2186))
+
+CVE-2026-137940 is in ImageMath's integer division and modulo. PyPI has no release newer than 13.0.0
+  and the advisory lists no patched version, so there is nothing to bump to. The repo does not
+  import ImageMath anywhere, which makes the path unreachable, so the pin stays and the comment
+  records when to revisit it.
+
+Assisted-by: OpenHands:deepseek-v4.1-flash
+
+Co-authored-by: openhands <openhands@all-hands.dev>
+
+- **deps**: Update codecov/codecov-action digest to 84b9289
+  ([`0b250d0`](https://github.com/ashcoft/document-mcp/commit/0b250d06d2abc94e81293ce052428e41a49d2f0f))
+
+- **deps**: Update dependency cuda-pathfinder to v1.10.2
+  ([`05a77db`](https://github.com/ashcoft/document-mcp/commit/05a77db8ef11705e147bc17bb7625e432113c5ea))
+
+- **deps**: Update dependency langgraph to v1.3.6
+  ([`991efbf`](https://github.com/ashcoft/document-mcp/commit/991efbfe1a0ad0ab61c979a4d7986191ba37223b))
+
+- **deps**: Update dependency langgraph-checkpoint to v4.4.2
+  ([`3b80049`](https://github.com/ashcoft/document-mcp/commit/3b80049f86c57803572922aa9debf3ab1821ab8d))
+
+- **deps**: Update dependency langsmith to v0.18.3
+  ([`ecdec33`](https://github.com/ashcoft/document-mcp/commit/ecdec338bc129c9e06cff64b29c4649374816aad))
+
+- **deps**: Update dependency mcp to v2.4.1
+  ([`b082014`](https://github.com/ashcoft/document-mcp/commit/b082014a9e6ffdba390f399c9cdbf4d4e4664190))
+
+- **deps**: Update dependency mypy to v2.5.0
+  ([`60c3535`](https://github.com/ashcoft/document-mcp/commit/60c35356dac64999f7356f97738b19829cb65859))
+
+- **deps**: Update dependency platformdirs to v4.16.0
+  ([`e102a70`](https://github.com/ashcoft/document-mcp/commit/e102a70462cfbe67cc5234c509ff4456781c45a8))
+
+- **deps**: Update dependency pygments to v2.21.1
+  ([`9311859`](https://github.com/ashcoft/document-mcp/commit/9311859e31c541c2c153459b10521bbefe7a4332))
+
+- **deps**: Update dependency pypdfium2 to v5.16.0
+  ([`1ab841e`](https://github.com/ashcoft/document-mcp/commit/1ab841ec0b0639029d99b35ed564e83c2eb40a0e))
+
+- **deps**: Update dependency starlette to v1.11.2
+  ([`ec0617f`](https://github.com/ashcoft/document-mcp/commit/ec0617f4fafdf34d772719a859910cb244c11197))
+
+- **deps**: Update dependency torch to v2.16.0
+  ([`f1474f6`](https://github.com/ashcoft/document-mcp/commit/f1474f63c5a9b4cf2e5f6d90636395a4083ad060))
+
+- **deps**: Update dependency vite to v8.4.6
+  ([`a7d22d1`](https://github.com/ashcoft/document-mcp/commit/a7d22d10341440b3669ef49f34cca8d8497fc0be))
+
+- **deps**: Update dependency vuetify to v4.4.2
+  ([`64ca96a`](https://github.com/ashcoft/document-mcp/commit/64ca96acd958cf706fbc4d5289650fd954fb5b6c))
+
+
 ## v0.2.7 (2026-12-22)
 
 ### Bug Fixes

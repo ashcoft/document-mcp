@@ -12,7 +12,7 @@ alembic==1.20.1
 psycopg2-binary==2.9.13
 
 # MCP
-mcp==2.4.0
+mcp==2.4.1
 
 # OCR & Document Processing
 paddleocr==3.8.0

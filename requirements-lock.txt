@@ -1812,9 +1812,9 @@ langchain-protocol==0.0.22 \
     # via
     #   langchain-core
     #   langgraph-sdk
-langgraph==1.3.5 \
-    --hash=sha256:13bd5c5a47b3a16b0b5b7eb8d760517f16033bd2d8af1a04377b0a0c03651636 \
-    --hash=sha256:4648dbd433761e0a38049e470225ad17c9163808beb1c8fabc7019f166a2dd14
+langgraph==1.3.6 \
+    --hash=sha256:08916aa216b6da82669f1e4d733633ab32248398696c43eb60a0148c175b03d7 \
+    --hash=sha256:4e9efa2168ce3e9412f3f407c6c684d8a0356225a479a04f2359a41e377bb181
     # via langchain
 langgraph-checkpoint==4.4.2 \
     --hash=sha256:7d2ed8f29b3432cec5051bb6980ba0c317849abd00e720f1b3ef81ba5e8fd680 \

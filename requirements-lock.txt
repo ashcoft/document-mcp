@@ -361,9 +361,9 @@ attrs==26.1.0 \
     #   aiohttp
     #   jsonschema
     #   referencing
-bce-python-sdk==0.9.87 \
-    --hash=sha256:ce48612443b8ac83b741e4c8147c7ae1c91daa159e53c4476798bebf267f6adb \
-    --hash=sha256:fa9103e49b6fe9e870b00fdfa8496c761acfd2552fb1dc8cc8def781abab01f9
+bce-python-sdk==0.9.88 \
+    --hash=sha256:96d359f7781d96bd08c09c4d6dde691091b57b019a3af2882505fc84325138e5 \
+    --hash=sha256:b2f9fda9e23e4c39468d4e19704f180d2b086ee056622b3ac20bdc39c41e5460
     # via aistudio-sdk
 bcrypt==5.1.0 \
     --hash=sha256:05bc6d3286cead22e7d7dbeecf92b9ba083d491fb11da7ea65a3bab7ce6f76fa \

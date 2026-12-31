@@ -1835,9 +1835,9 @@ langgraph-sdk==0.4.17 \
     --hash=sha256:aab5b3e41c06c98f3d5e226506f7acb8605e88386c1c5289e57c51e5d425d4fa \
     --hash=sha256:e73b9e9bc5724fd721a39cfe7e4cb8f2d9660595e2c6eb59bb878d271e725561
     # via langgraph
-langsmith==0.18.3 \
-    --hash=sha256:6f5508d2a4851191174d67e0093de283352b7320354a8542ca62e44f428fba6c \
-    --hash=sha256:fd99931696dc588e0272f9fe71d50af503b6da11ad8cb8f1b75f7a3b791149a2
+langsmith==0.18.5 \
+    --hash=sha256:98c427c2a51b4b1e8b68204e8d998640190e67283b7552d4d64956ee9585d73b \
+    --hash=sha256:a8cd897dc698e429f8fa0b3d753763e653e472d02fe6c7189ff785b9b3c87e5e
     # via langchain-core
 librt==0.17.0 \
     --hash=sha256:0025ba147ad6b9fce960fd1cdbd6874fc2b6b2b423deeee16e1ed4319b490bde \

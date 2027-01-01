@@ -5004,9 +5004,9 @@ websockets==15.0.1 \
     #   langgraph-sdk
     #   langsmith
     #   uvicorn
-xlsxwriter==3.3.7 \
-    --hash=sha256:2ccfa028fba09a864806f78894f3b225fe8691cf7cdad01c377fbefffafab97e \
-    --hash=sha256:84de3a3305e003b4d5a8dfaa48af9b62dc0f3c8a216bda967d032e9e6ec738ae
+xlsxwriter==3.3.8 \
+    --hash=sha256:a34a7924a26d8c302d3a05f6324e18c76ff65f7b47efd7d0af585b786b79c007 \
+    --hash=sha256:a7c8cf88c9037346e01d669fafed2af75b9def42d562b51cefa58eff39921475
     # via python-pptx
 xxhash==4.1.0 \
     --hash=sha256:007b639130c0c9c6b3b7b8e1862470f14a30645d4436f96bf8c666958001ceb8 \

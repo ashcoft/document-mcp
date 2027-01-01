@@ -10,7 +10,7 @@ python-multipart==0.0.37
 httpx==0.29.0
 websockets==17.4
 pyjwt==2.15.1
-passlib[bcrypt]==1.9.6
+passlib[bcrypt]==1.10.0
 aiofiles==25.1.0
 
 # Database (optional - requires external service on Vercel)
